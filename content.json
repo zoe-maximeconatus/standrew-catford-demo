@@ -1,0 +1,430 @@
+{
+  "church": {
+    "name": "St Andrew's Church",
+    "short": "St Andrew's",
+    "full": "St Andrew the Apostle, Catford",
+    "area": "Catford",
+    "tagline": "Opening our hearts, opening our doors",
+    "highlight": "hearts",
+    "intro": "Serving the community as a warm-hearted church family and local hub in Catford. Choral Eucharist every Sunday at 10am, and everyone is welcome.",
+    "denomination": "Church of England · Diocese of Southwark",
+    "address": "Sandhurst Road, Catford, London SE6 1XD",
+    "where": "Sandhurst Road, SE6 1XD",
+    "phone": "07877 322185",
+    "email": "churchwardens@standrewcatford.com",
+    "mapQuery": "St Andrew's Church, Sandhurst Road, Catford, London SE6 1XD"
+  },
+  "theme": {
+    "mode": "light",
+    "deep": "#0f3d7a",
+    "main": "#1f62c4",
+    "foot": "#1f62c4",
+    "shade": "rgba(255,255,255",
+    "ring": "rgba(31,98,196,.16)",
+    "soft": "#46546e",
+    "dt": "#5a6884",
+    "cards": [
+      "#1f62c4",
+      "#0e9f9a",
+      "#c4532f",
+      "#7c4ddb"
+    ]
+  },
+  "photos": {
+    "logo": "images/logo.png",
+    "hero": "images/hero.jpg",
+    "heroPos": "center 45%",
+    "heroAlt": "Inside St Andrew's, looking down the nave to the altar and stained glass",
+    "sunday": "images/sunday.jpg",
+    "sundayAlt": "The congregation at a Sunday service in St Andrew's",
+    "centre": "images/hall.jpg",
+    "centreAlt": "St Andrew's Hall laid out with tables for a celebration",
+    "aboutBg": "images/lady-chapel.jpg",
+    "christmas": "images/christmas.jpg",
+    "christmasAlt": "Christmas trees filling the church for the Christmas Tree Festival",
+    "people": [
+      {
+        "src": "images/people1.jpg",
+        "alt": "Clergy and parishioners together in the hall"
+      },
+      {
+        "src": "images/people2.jpg",
+        "alt": "A full hall at a community celebration"
+      },
+      {
+        "src": "images/people3.jpg",
+        "alt": "The church filled with Christmas trees for the festival"
+      },
+      {
+        "src": "images/people4.jpg",
+        "alt": "People sharing food at a community party in the hall"
+      }
+    ],
+    "peopleCaption": ""
+  },
+  "modules": [
+    "christmas",
+    "about",
+    "groups",
+    "calendar",
+    "hire",
+    "give",
+    "sunday",
+    "contact"
+  ],
+  "special": {
+    "label": "Join us on Christmas Day",
+    "highlight": "Christmas Day",
+    "date": "Friday 25th December · Eucharist",
+    "time": "10am",
+    "todo": "Christmas Day time"
+  },
+  "christmas": {
+    "title": "Christmas at St Andrew's",
+    "lead": "Carols, quiet reflection, a crib service for families and Midnight Mass. Everyone is welcome, wherever you are this Christmas.",
+    "items": [
+      {
+        "title": "Carols by Candlelight",
+        "date": "2026-12-13",
+        "start": "18:30"
+      },
+      {
+        "title": "Longest Night: a reflective service",
+        "date": "2026-12-21",
+        "start": "19:30"
+      },
+      {
+        "title": "Christmas Eve Crib Service",
+        "date": "2026-12-24",
+        "start": "16:30",
+        "note": "For children and families"
+      },
+      {
+        "title": "Midnight Mass",
+        "date": "2026-12-24",
+        "start": "23:00"
+      },
+      {
+        "title": "Christmas Day Eucharist",
+        "date": "2026-12-25",
+        "start": "10:00"
+      },
+      {
+        "title": "A Quiet Sunday Eucharist",
+        "date": "2026-12-27",
+        "start": "10:00"
+      }
+    ]
+  },
+  "sunday": {
+    "time": "Sundays, 10am",
+    "start": "10am",
+    "ends": "",
+    "facts": [
+      [
+        "Where",
+        "Sandhurst Road, SE6 1XD"
+      ],
+      [
+        "Style",
+        "Choral Eucharist with hymns"
+      ],
+      [
+        "Online",
+        "Morning Prayer, Tuesdays 8:30am"
+      ]
+    ],
+    "lead": "Our main service is a Choral Eucharist every Sunday at 10am. Whether you come every week or it's your first time in church, you're welcome here.",
+    "cards": [
+      {
+        "t": "Choral Eucharist",
+        "d": "Every Sunday at 10am, with our choir and hymns. The order of service and hymn numbers go up each week."
+      },
+      {
+        "t": "Thursday service",
+        "d": "Every Thursday at 9:30am, alternating between a Eucharist and Morning Prayer."
+      },
+      {
+        "t": "Morning Prayer online",
+        "d": "Join us live on Facebook every Tuesday at 8:30am, wherever you are."
+      },
+      {
+        "t": "Life events",
+        "d": "Weddings, christenings and funerals: get in touch with the vicar and we'll walk with you."
+      }
+    ]
+  },
+  "groupsLead": "Worship, prayer and community through the week at St Andrew's on Sandhurst Road.",
+  "groups": [
+    {
+      "name": "Choral Eucharist",
+      "when": "Sundays, 10am",
+      "who": "All ages",
+      "price": "In the church",
+      "d": "Our main weekly service, with choir and hymns. Everyone is welcome.",
+      "color": "#1f62c4"
+    },
+    {
+      "name": "Thursday service",
+      "when": "Thursdays, 9:30am",
+      "who": "All welcome",
+      "price": "In the church",
+      "d": "A midweek service, alternating between a Eucharist and Morning Prayer.",
+      "color": "#0e9f9a"
+    },
+    {
+      "name": "Morning Prayer",
+      "when": "Tuesdays, 8:30am",
+      "who": "Anyone",
+      "price": "Live on Facebook",
+      "d": "Start the day with prayer together, streamed live on our Facebook page.",
+      "color": "#c4532f"
+    },
+    {
+      "name": "Bring Me Sunshine",
+      "when": "Dates to add",
+      "who": "Over-60s",
+      "price": "In the Church Hall",
+      "d": "A friendly group for over-60s, meeting in the Church Hall.",
+      "color": "#7c4ddb"
+    }
+  ],
+  "calendars": {
+    "church": {
+      "label": "Services",
+      "color": "#1f62c4"
+    },
+    "christmas": {
+      "label": "Christmas",
+      "color": "#c4532f"
+    },
+    "online": {
+      "label": "Online",
+      "color": "#0e9f9a"
+    },
+    "pcc": {
+      "label": "PCC",
+      "color": "#66708a",
+      "private": true
+    },
+    "hall": {
+      "label": "Hall",
+      "color": "#66708a",
+      "private": true
+    }
+  },
+  "rooms": {
+    "church": "Church",
+    "hall": "St Andrew's Hall",
+    "online": "On Facebook"
+  },
+  "recurring": [
+    {
+      "title": "Choral Eucharist",
+      "cal": "church",
+      "room": "church",
+      "vis": "public",
+      "day": 0,
+      "start": "10:00",
+      "except": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "title": "Morning Prayer",
+      "cal": "online",
+      "room": "online",
+      "vis": "public",
+      "day": 2,
+      "start": "08:30",
+      "note": "Live"
+    },
+    {
+      "title": "Eucharist or Morning Prayer",
+      "cal": "church",
+      "room": "church",
+      "vis": "public",
+      "day": 4,
+      "start": "09:30"
+    }
+  ],
+  "oneoff": [
+    {
+      "title": "Longest Night: a reflective service",
+      "cal": "christmas",
+      "room": "church",
+      "vis": "public",
+      "date": "2026-12-21",
+      "start": "19:30"
+    },
+    {
+      "title": "Christmas Eve Crib Service",
+      "cal": "christmas",
+      "room": "church",
+      "vis": "public",
+      "date": "2026-12-24",
+      "start": "16:30"
+    },
+    {
+      "title": "Midnight Mass",
+      "cal": "christmas",
+      "room": "church",
+      "vis": "public",
+      "date": "2026-12-24",
+      "start": "23:00"
+    },
+    {
+      "title": "Christmas Day Eucharist",
+      "cal": "christmas",
+      "room": "church",
+      "vis": "public",
+      "date": "2026-12-25",
+      "start": "10:00"
+    },
+    {
+      "title": "A Quiet Sunday Eucharist",
+      "cal": "christmas",
+      "room": "church",
+      "vis": "public",
+      "date": "2026-12-27",
+      "start": "10:00"
+    },
+    {
+      "title": "Private hire",
+      "cal": "hall",
+      "room": "hall",
+      "vis": "busy",
+      "date": "2026-12-19",
+      "start": "13:30",
+      "end": "18:00",
+      "sample": true
+    },
+    {
+      "title": "Private hire",
+      "cal": "hall",
+      "room": "hall",
+      "vis": "busy",
+      "date": "2027-01-09",
+      "start": "09:00",
+      "end": "13:30",
+      "sample": true
+    },
+    {
+      "title": "PCC meeting",
+      "cal": "pcc",
+      "room": "hall",
+      "vis": "members",
+      "date": "2027-01-07",
+      "start": "19:00",
+      "end": "21:00",
+      "sample": true
+    }
+  ],
+  "calendarNote": "Service end times to add. Thursday services alternate between a Eucharist and Morning Prayer.",
+  "hire": {
+    "title": "Hire St Andrew's Hall",
+    "venue": "St Andrew's Hall",
+    "intro": "Our hall is available to hire on Saturdays and Sunday afternoons. Pick a date, send an enquiry, and our Hall Manager will get back to you.",
+    "spaces": [
+      {
+        "name": "St Andrew's Hall",
+        "d": ""
+      }
+    ],
+    "slots": [
+      {
+        "name": "Morning",
+        "d": "9am to 1:30pm",
+        "price": "£150"
+      },
+      {
+        "name": "Afternoon",
+        "d": "1:30pm to 6pm",
+        "price": "£200"
+      },
+      {
+        "name": "Evening extension",
+        "d": "6pm to 8pm, added to an afternoon booking",
+        "price": "£150"
+      }
+    ],
+    "capacity": "",
+    "extras": [
+      "Saturdays",
+      "Sunday afternoons"
+    ],
+    "contactName": "Our Hall Manager",
+    "email": "hallbooking@standrewcatford.com",
+    "availability": {
+      "note": "Sample availability for the demo",
+      "days": [
+        6,
+        0
+      ],
+      "booked": [
+        "2026-12-26",
+        "2027-01-02"
+      ]
+    }
+  },
+  "about": {
+    "lead": "We seek to be a vibrant, warm-hearted church family and local hub, serving our community in Catford as part of the Church of England in the Diocese of Southwark.",
+    "pillars": [
+      {
+        "t": "Growing together",
+        "d": "Growing our church family, especially children and young people.",
+        "color": "#1f62c4"
+      },
+      {
+        "t": "Celebrating diversity",
+        "d": "Celebrating the many backgrounds in our church and practising inclusion.",
+        "color": "#e0a12c"
+      },
+      {
+        "t": "Reaching out",
+        "d": "Building a meaningful outreach programme with and for our neighbours.",
+        "color": "#0e9f9a"
+      }
+    ]
+  },
+  "give": {
+    "text": "Give online by card or PayPal, give regularly through the Parish Giving Scheme, or by bank transfer (the churchwardens can send you the details). You can also remember St Andrew's in your will.",
+    "link": "https://www.parishgiving.org.uk/donors/find-your-parish/st-andrew-s-church-catford-london",
+    "linkText": "Give regularly",
+    "links": [
+      {
+        "t": "Give A Little",
+        "href": "https://givealittle.co/c/2e49ae9e-b43a-4461-888c-41e831cd04b2"
+      }
+    ]
+  },
+  "safeguarding": {
+    "text": "Everyone should be safe at St Andrew's. If you have a concern about a child or adult, please contact our safeguarding team.",
+    "officer": "safeguarding@standrewcatford.com",
+    "links": [
+      {
+        "t": "Our safeguarding page",
+        "href": "https://standrewcatford.com/safeguarding/"
+      },
+      {
+        "t": "Diocese of Southwark policies",
+        "href": "https://southwark.anglican.org/safeguarding/diocesan-policies-procedures/"
+      }
+    ]
+  },
+  "travel": [
+    {
+      "t": "By bus",
+      "d": "Buses 124, 160, 181 and 248 stop right outside."
+    },
+    {
+      "t": "By train",
+      "d": "Hither Green, Catford and Catford Bridge are the nearest stations."
+    },
+    {
+      "t": "Parking and access",
+      "d": "Parking is on-street only, and limited nearby.",
+      "check": "step-free access into the church and hall"
+    }
+  ]
+}

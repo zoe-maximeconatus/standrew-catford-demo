@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>St Andrew's Church, Catford (demo)</title>
+<meta name="claude:search" content="A demo website for St Andrew the Apostle, Catford, a Church of England parish in the Diocese of Southwark, leading with its Christmas 2026 services, Sunday Choral Eucharist, weekly worship and groups, a four-week calendar with a members preview, St Andrew's Hall hire with slot prices, an availability calendar and enquiry form, giving, safeguarding and travel. Light, bright blue-and-white style with an interior photo hero, built on the Vim Sophia church kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a0f);--soft:light-dark(#faf7f8,#1a1016);--ink:light-dark(#1c1117,#f6eef2);--mut:light-dark(#54474e,#c9bac2);--line:light-dark(#ece4e8,#2e2128);--deep:#2a0a1b;--berry:#7d1d4a;--gold:#d4a24c;--card:light-dark(#ffffff,#1a1016);--shadow:0 1px 2px rgba(42,10,27,.05),0 14px 40px rgba(42,10,27,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:0}
+h2{font-size:clamp(36px,5vw,54px);margin-bottom:14px}
+h3{font-size:27px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;font:500 15px "Source Sans 3",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.gold{background:var(--gold);color:#241005;box-shadow:0 8px 24px rgba(212,162,76,.35)}
+.ghost{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.dark{background:var(--deep);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#140409;color:#e9d6de;font-size:13px;text-align:center;padding:7px 12px}
+.demo b{color:var(--gold);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,255,255,.82),rgba(18,10,15,.82));backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:27px;line-height:1}
+.logo small{display:block;font-size:12px;color:var(--mut);letter-spacing:.02em;margin-top:2px}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none;align-items:center}
+.nav a{flex:none;text-decoration:none;font-size:14.5px;font-weight:500;padding:9px 13px;border-radius:99px;color:var(--mut);transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav .btn{color:#fff;margin-left:8px;min-height:42px;padding:0 20px}
+@media(max-width:760px){.bar .wrap{flex-wrap:wrap;gap:2px;padding-top:10px}.nav{margin-left:0;width:100%;padding-bottom:8px}}
+</style>
+<div class="demo">Demo by <b>Vim Sophia</b> · items marked Sample or To add are placeholders</div>
+<header class="bar">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Church home">
+   <img alt="" width="46" height="46" style="border-radius:50%;background:#fff;mix-blend-mode:multiply">
+
+   <span><b id="lgName"></b><small id="lgArea"></small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+   <a href="#about">About</a><a href="#groups">What's on</a><a href="#calendar">Calendar</a><a href="#hire">Hire</a><a href="#give">Give</a><a class="btn dark" href="#sunday">Join us Sunday</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;color:#fff;overflow:hidden;background:#1c0612;min-height:min(86vh,760px);display:flex;align-items:flex-end}
+.hero .bgx{position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 30%,rgba(212,162,76,.35),transparent 60%),radial-gradient(70% 90% at 20% 100%,rgba(125,29,74,.9),transparent 70%),linear-gradient(160deg,#3a0c26 0%,#1c0612 70%)}
+.hero .bgx img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,4,10,.15) 0%,rgba(20,4,10,.35) 45%,rgba(20,4,10,.85) 100%)}
+.hero .arch{position:absolute;right:-60px;top:40px;width:min(620px,70vw);height:auto;opacity:.55}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:120px 56px}
+.eyebrow{font-size:14px;color:#ecd7df;display:flex;align-items:center;gap:10px}
+.eyebrow i{width:28px;height:1px;background:var(--gold);display:inline-block}
+.hero h1{font-size:clamp(46px,7.4vw,92px);margin:16px 0 18px}
+.hero h1 em{color:var(--gold);font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:.9em}
+.hero p{font-size:18px;max-width:34em;margin:0 0 28px;color:#ecd7df}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:22px;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+.glass small{display:block;color:#ecd7df;font-size:13px}
+.glass .big{font-family:"Libre Caslon Display",Georgia,serif;font-size:44px;line-height:1;margin:6px 0 14px}
+.glass dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}
+.glass dt{color:#cdb3bf}.glass dd{margin:0}
+.hglass{padding:30px 32px}.hg-k{margin:0;font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(42px,4.8vw,58px);line-height:1;color:#fff}
+.hglass .big{font-size:clamp(64px,8vw,92px);margin:10px 0 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.hglass .until{font-family:"Source Sans 3",sans-serif;font-size:22px;font-weight:600;color:var(--gold)}
+.hglass dl{font-size:18px;gap:8px 18px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:90px}.hero .arch{opacity:.3}}
+</style>
+<section class="hero" id="top">
+ <div class="bgx" id="heroBg"></div>
+ <svg class="arch" viewBox="0 0 600 640" fill="none" aria-hidden="true">
+  <path d="M60 640V300C60 165 168 60 300 60s240 105 240 240v340" stroke="#d4a24c" stroke-width="1.2"/>
+  <path d="M110 640V310c0-110 85-200 190-200s190 90 190 200v330" stroke="#d4a24c" stroke-opacity=".6"/>
+  <path d="M160 640V320c0-82 63-150 140-150s140 68 140 150v320" stroke="#fff" stroke-opacity=".25"/>
+  <path d="M300 60v580M60 330h480" stroke="#fff" stroke-opacity=".12"/>
+ </svg>
+ <div class="shade"></div>
+ <div class="wrap">
+  <div>
+   <div class="eyebrow"><i></i><span id="heroDen">Church of England · West Dulwich</span></div>
+   <h1 id="heroTitle">Where church and <em>community</em> come together</h1>
+   <p id="heroIntro"></p>
+   <div class="btns"><a class="btn gold" href="#sunday">Join us on Sunday</a><a class="btn ghost" href="#groups">What's on this week</a></div>
+  </div>
+  <aside class="glass hglass" aria-label="This Sunday">
+   <p class="hg-k">Every Sunday</p>
+   <div class="big"><span id="gTime">10am</span><span class="until" id="gEnd">until 12:30pm</span></div>
+   <dl id="gFacts"><dt>Where</dt><dd id="gWhere">Clive Road, SE21 8BU</dd><dt>Style</dt><dd>Band-led family worship, all ages</dd><dt>After</dt><dd>Tea and coffee in the centre</dd></dl>
+  </aside>
+ </div>
+</section>
+
+<style>
+.sec{padding:96px 0}
+.lead{font-size:18px;color:var(--mut);max-width:38em;margin:0 0 36px}
+.soft{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:20px}}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:24px;margin-bottom:4px}.row p{margin:0;color:var(--mut)}
+.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--berry);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(42,10,27,.05),0 22px 50px rgba(42,10,27,.1)}
+.card p{margin:0;color:var(--mut);font-size:18px;line-height:1.6}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pill{font-size:14.5px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--ink);background:var(--soft)}
+.gcard{padding:0;overflow:hidden}.gcard>.meta,.gcard>p{margin-left:26px;margin-right:26px}.gcard>p{margin-bottom:26px}
+.ghead{background:var(--c);color:#fff;padding:26px 26px 22px;position:relative;overflow:hidden}.ghead::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}.ghead h3{font-size:28px;margin-bottom:6px;position:relative}.ghead p{margin:0;color:rgba(255,255,255,.92);font-weight:600;position:relative}
+.when{font-family:"Libre Caslon Display",Georgia,serif;font-size:21px;color:var(--berry);margin:2px 0 0}
+.todo{display:inline-block;border:1px dashed var(--gold);color:light-dark(#8a5b12,#e4bf7c);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:500}
+.ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px;margin-top:32px;box-shadow:var(--shadow)}
+.ph.top{margin:-28px -28px 22px;width:calc(100% + 56px);max-width:none;border-radius:20px 20px 0 0;box-shadow:none;aspect-ratio:16/9}
+.glass .ph.top{margin:-24px -26px 18px;width:calc(100% + 52px);border-radius:22px 22px 0 0}
+.pil{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 16%,var(--card)),color-mix(in srgb,var(--c) 5%,var(--card)));border-color:color-mix(in srgb,var(--c) 28%,transparent);position:relative;overflow:hidden}
+.pil::after{content:"";position:absolute;right:-50px;bottom:-50px;width:160px;height:160px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.pil h3{color:var(--c);font-size:30px;margin-bottom:8px}.pil p{color:var(--ink);position:relative}
+.pn{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff;margin-bottom:18px}
+.about-sec{position:relative;color:#fff;overflow:hidden;background:#1c0612;padding:104px 0}
+.abg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ashade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(24,5,14,.94) 0%,rgba(24,5,14,.82) 50%,rgba(24,5,14,.55) 100%)}
+.about-sec .wrap{position:relative}
+.about-sec .lead{color:#ecd7df}
+.asplit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+@media(max-width:900px){.asplit{grid-template-columns:1fr}}
+.pgrid{display:grid;gap:14px}
+.pil2{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 18px;align-items:center;padding:18px 22px}
+.pil2 .pn{grid-row:span 2;margin:0;background:var(--c);color:#1c0612}
+.pil2 h3{font-size:26px;color:#fff}.pil2 p{margin:0;color:#ecd7df;font-size:17px}
+.show{position:relative;margin:0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.show img.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.show figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;background:rgba(20,4,10,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,width .3s}.dots i.on{background:var(--gold);width:18px;border-radius:9px}
+.sun-sec{background:linear-gradient(180deg,light-dark(#fbf3f6,#1d1118),var(--bg))}
+.sun-top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:36px}
+.sun-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch}
+@media(max-width:900px){.sun-grid{grid-template-columns:1fr}}
+.sun-ph{position:relative;border-radius:24px;overflow:hidden;min-height:360px;box-shadow:var(--shadow)}
+.sun-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sun-badge{position:absolute;left:16px;bottom:16px;color:#fff;padding:14px 20px;background:rgba(20,4,10,.4)}
+.sun-badge small{display:block;font-size:13px;color:#ecd7df}.sun-badge b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:30px}
+.sun-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.sun-cards{grid-template-columns:1fr}}
+.sc{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--c) 22%,transparent)}
+.sc .pn{background:var(--c)}.sc h3{font-size:25px;color:var(--c);margin-bottom:6px}.sc p{color:var(--ink)!important;font-size:17px!important}
+@media (prefers-reduced-motion:reduce){.show img{transition:none}}
+.band{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--berry),var(--gold));margin-bottom:22px;width:64px}
+</style>
+<main id="modules"></main>
+
+<style>
+.cal-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:99px}
+.seg button{min-height:40px;padding:0 16px;border-radius:99px;border:0;background:transparent;font:500 14px "Source Sans 3",sans-serif;color:var(--mut);cursor:pointer}
+.seg button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(42,10,27,.12)}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;cursor:pointer;color:var(--mut)}
+.sw input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked{background:var(--berry)}.sw input:checked::after{transform:translateX(18px)}
+.wk h3{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:600;color:var(--mut);margin:30px 0 10px;letter-spacing:.01em}
+.ev{--t:color-mix(in srgb,var(--c) 11%,var(--card));display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 26%,transparent);border-radius:18px;padding:12px 16px 12px 12px;margin-bottom:10px;transition:transform .2s,box-shadow .2s}
+.ev:hover{transform:translateY(-1px);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 18%,transparent)}
+.ev .d{background:var(--c);color:#fff;border-radius:14px;text-align:center;padding:8px 0 7px;line-height:1.05}
+.ev .d b{display:block;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:28px}
+.ev .d small{font-size:12px;font-weight:600;opacity:.9;display:block}
+.ev .t{font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
+.ev .m{font-size:15.5px;color:var(--ink);opacity:.78;margin-top:2px}
+.ev.busy{--t:var(--soft);background:repeating-linear-gradient(135deg,var(--soft) 0 9px,var(--card) 9px 18px)}
+.ev a{font-size:15px;font-weight:600;color:var(--c);white-space:nowrap;text-decoration:none;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:99px;padding:9px 16px}
+.ev a:hover{background:var(--c);color:#fff}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--card);border:1px solid var(--line);color:var(--berry);margin-left:8px;vertical-align:2px}
+@media(max-width:580px){.ev{grid-template-columns:58px minmax(0,1fr);gap:14px}.ev .t{font-size:18px}.ev a{grid-column:2;justify-self:start}}
+</style>
+
+<style>
+.hire-sec{background:radial-gradient(60% 80% at 85% 0%,rgba(212,162,76,.18),transparent 60%),linear-gradient(170deg,#2a0a1b,#170510);color:#fff}
+.hire-sec .lead{color:#dcc6cf}
+.hire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-bottom:24px}
+.wide{padding:30px 32px}.fhead{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}.fhead p{margin:0;color:var(--mut);font-size:15.5px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.span2{grid-column:span 2}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.fgrid{grid-template-columns:1fr}.span2{grid-column:auto}}
+@media(max-width:860px){.hire{grid-template-columns:1fr}}
+.hire .glass p{color:#e9d6de;margin:0}
+.hire .glass h3{margin-bottom:8px}
+.av-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.av-head button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.av-head button:disabled{opacity:.3;cursor:default}
+.av-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.av-grid .dn{font-size:12px;color:#cdb3bf;padding-bottom:2px}
+.av-grid button{min-height:44px;aspect-ratio:1;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font:600 15px "Source Sans 3",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.av-grid button i,.av-key i{display:block;width:7px;height:7px;border-radius:50%}
+.av-grid button.a{background:rgba(61,220,132,.16);border-color:rgba(61,220,132,.45)}
+.av-grid button.a:hover,.av-grid button.p:hover{transform:translateY(-1px);background:rgba(255,255,255,.16)}
+.av-grid button.p{background:rgba(212,162,76,.14);border-color:rgba(212,162,76,.4)}
+.av-grid button:disabled{cursor:default;opacity:.4}
+.av-grid button.sel{outline:2px solid #fff;outline-offset:1px}
+.av-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#e9d6de}.av-key span{display:flex;align-items:center;gap:6px}
+.av-note{margin-top:10px!important;font-size:14px}
+.flash{animation:fl 1.2s}@keyframes fl{0%{box-shadow:0 0 0 0 rgba(212,162,76,.8)}100%{box-shadow:0 0 0 16px rgba(212,162,76,0)}}
+form.card{display:grid;gap:14px;color:var(--ink)}
+form.card:hover{transform:none}
+label.f{display:grid;gap:6px;font-weight:500;font-size:14px}
+.f input,.f select,.f textarea{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 4px rgba(125,29,74,.12)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.ok{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:12px 14px;margin:0;font-size:15px}
+.err{border-left-color:#c2410c}
+</style>
+
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.find{grid-template-columns:1fr}}
+.big{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(28px,3.4vw,38px);line-height:1.15}
+.travel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.foot{background:#140409;color:#cdb3bf;padding:48px 0;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+.foot b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:26px;color:#fff}
+.foot .by{color:#fff}.foot .by span{color:var(--gold)}
+</style>
+<footer class="foot"><div class="wrap"><div><b id="ftName"></b><br><span id="ftAddr"></span><br><span id="ftDen"></span></div><div class="by">Website by <span>Vim Sophia</span></div></div></footer>
+
+<style>
+select{-webkit-appearance:none!important;appearance:none!important;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-repeat:no-repeat!important;background-position:calc(100% - 24px) 52%,calc(100% - 17px) 52%!important;background-size:7px 7px,7px 7px!important;padding-right:52px!important;cursor:pointer}
+@media(min-width:1100px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.show figcaption.nocap{justify-content:center;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px}.show figcaption.nocap .dots{background:rgba(8,14,34,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 11px;border-radius:99px}
+.hero .hglass .hg-k{font-size:clamp(34px,3.6vw,46px);line-height:1;margin:0;color:#fff;max-width:none}
+.has-x .xmas{margin:0 0 22px}.has-x .big{font-size:clamp(56px,6.4vw,80px);margin:6px 0 16px}
+.xmas{margin-top:22px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(212,162,76,.32),rgba(212,162,76,.12));border:1px solid rgba(212,162,76,.6);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.xmas b strong{font-weight:700;white-space:nowrap}.xmas b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,32px);line-height:1.1;color:#fff}.xmas span{display:block;color:var(--gold);font-weight:600;font-size:16px;margin-top:4px}
+.xmas .xt{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(40px,4vw,52px);line-height:1;color:#fff}.xmas .todo{font-family:"Source Sans 3",sans-serif;font-size:13px;line-height:1.4;border-color:#f1cf8c;color:#ffe3a8;background:rgba(0,0,0,.2)}
+.rooms{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}.rooms li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}.rooms b{display:block;font-weight:600;font-size:17px}.rooms span{display:block;font-size:14.5px;opacity:.82;margin-top:2px}.rooms em{font-style:normal;color:var(--gold);font-weight:600;font-size:14.5px;white-space:nowrap}
+.rx{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.rx span{font-size:13.5px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.ghost-d{background:transparent;color:var(--berry);border:1px solid var(--line)}
+</style>
+
+<style>
+.xm-sec{background:linear-gradient(180deg,#fff,#fbf6ee)}
+.xm-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+@media(max-width:900px){.xm-grid{grid-template-columns:1fr;gap:24px}}
+.xm-ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 30px 70px rgba(15,40,80,.18);display:block}
+@media(max-width:900px){.xm-ph{aspect-ratio:16/10}}
+.xm-time{color:var(--c);font-weight:700}
+/* light mode */
+.lt{--soft:#f3f7fd;--line:#e1e9f4;--mut:#46546e;--ink:#12203a;--shadow:0 1px 2px rgba(15,40,80,.05),0 14px 40px rgba(15,40,80,.08)}
+.lt .demo{background:var(--berry);color:#e8f0ff}.lt .demo b{color:#ffd88a}
+.lt .hero{color:var(--ink);background:#f3f8fe!important;min-height:min(88vh,780px)}
+.lt .hero .shade{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 36%,rgba(255,255,255,.35) 60%,rgba(255,255,255,.05) 78%),linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.55) 100%)!important}
+.lt .hero h1{font-size:clamp(44px,6.2vw,80px);color:#0f2a52}.lt .hero h1 em{color:var(--berry)}
+.lt .eyebrow,.lt .hero p{color:var(--mut)!important}.lt .hero p{font-size:19px}
+.lt .ghost{border-color:color-mix(in srgb,var(--berry) 40%,transparent);color:var(--berry);background:rgba(255,255,255,.7)}
+.lt .glass{background:rgba(255,255,255,.84);border-color:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(15,40,80,.16),inset 0 1px 0 #fff;color:var(--ink)}
+.lt .glass small{color:var(--mut)!important}.lt .glass dt{color:var(--mut)!important}
+.lt .hero .hglass .hg-k{color:#0f2a52}.lt .hglass .big{color:var(--berry)}.lt .hglass .until{color:#9a6a12}
+.lt .xmas{background:linear-gradient(135deg,#fff3dc,#fffaf0);border-color:#ecc77d}.lt .xmas b{color:#0f2a52}.lt .xmas span{color:#9a6a12}.lt .xmas .xt{color:#c4532f}
+.lt .about-sec{color:var(--ink);background:#eaf3fd!important}
+.lt .ashade{background:linear-gradient(100deg,rgba(236,244,253,.97) 0%,rgba(236,244,253,.92) 50%,rgba(236,244,253,.72) 100%)!important}
+.lt .about-sec .lead{color:var(--mut)}.lt .pil2 h3{color:#0f2a52}.lt .pil2 p{color:var(--mut)}.lt .pil2 .pn{color:#fff}
+.lt .show{border-color:#fff;box-shadow:0 30px 70px rgba(15,40,80,.22)}
+.lt .sun-sec{background:linear-gradient(180deg,#f1f7fe,#fff)}
+.lt .sun-badge b{color:#0f2a52}
+.lt .hire-sec{color:var(--ink);background:radial-gradient(60% 80% at 85% 0%,rgba(224,161,44,.14),transparent 60%),linear-gradient(170deg,#eef5fe,#dfecfc)!important}
+.lt .hire-sec .lead,.lt .hire .glass p{color:var(--mut)!important}
+.lt .hire-sec .hmail{color:var(--berry)!important}
+.lt .rooms li{border-bottom-color:var(--line)}.lt .rooms em{color:#9a6a12;font-size:17px}
+.lt .rx span{background:#fff;border-color:var(--line)}
+.lt .av-head button{border-color:var(--line);background:#fff;color:var(--ink)}
+.lt .av-grid .dn{color:var(--mut)}
+.lt .av-grid button{border-color:var(--line);background:#fff;color:var(--ink)}
+.lt .av-grid button.a{background:#e7f8ee;border-color:#8fd9ad}.lt .av-grid button.p{background:#fff4dc;border-color:#ecc77d}
+.lt .av-grid button.n{background:transparent;border-style:dashed;opacity:.45}
+.lt .av-grid button.a:hover,.lt .av-grid button.p:hover{background:#fff}
+.lt .av-grid button.sel{outline-color:var(--berry)}
+.lt .av-key{color:var(--mut)}
+.lt .foot{background:linear-gradient(120deg,#1f62c4,#174f9f)!important;color:#dbe7fb}.lt .foot .by span{color:#ffd88a}
+.lt .ev .d{background:var(--c)}
+@media(max-width:860px){.lt .hero .shade{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.86) 55%,rgba(255,255,255,.6) 100%)!important}}
+</style>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])};
+const t12=s=>{let[h,m]=s.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+ap};
+const plus1=s=>{let[h,m]=s.split(":").map(Number);h=Math.min(h+1,23);return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")};
+const endOf=e=>e.end||plus1(e.start);
+const span=e=>t12(e.start)+(e.end?"–"+t12(e.end):"");
+const todo=t=>`<span class="todo">To add: ${esc(t)}</span>`;
+const ico=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICONS=[ico('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),ico('<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3 3 0 0 1 0 5.5M21 20c0-2.8-1.5-4.8-3.5-5.6"/>'),ico('<path d="M5 9h12v4.5A5.5 5.5 0 0 1 11.5 19h-1A5.5 5.5 0 0 1 5 13.5z"/><path d="M17 10.5h1a2.5 2.5 0 0 1 0 5h-1.3M9 3.5v2.5M13 3.5v2.5"/>'),ico('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>')];
+let C,filter="all",member=false;
+
+const M={
+ sunday:c=>`<section class="sec sun-sec" id="sunday"><div class="wrap">
+  <div class="sun-top"><div><div class="band"></div><h2>Sunday worship</h2><p class="lead" style="margin:0">${esc(c.sunday.lead)}</p></div><a class="btn dark" href="#contact">How to get here</a></div>
+  <div class="sun-grid">${c.photos.sunday?`<div class="sun-ph"><img src="${esc(c.photos.sunday)}" alt="${esc(c.photos.sundayAlt||"")}" loading="lazy"><div class="glass sun-badge"><small>Every week</small><b>${esc(c.sunday.time)}</b></div></div>`:""}
+  <div class="sun-cards">${c.sunday.cards.map((k,i)=>`<article class="card sc" style="--c:${((c.theme&&c.theme.cards)||["#8c1d4f","#0e7c74","#a86a10","#2f62d8"])[i%4]}"><span class="pn" aria-hidden="true">${ICONS[i%ICONS.length]}</span><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p></article>`).join("")}</div></div>
+ </div></section>`,
+ christmas:c=>{const X=c.christmas;if(!X)return"";const t0=new Date();t0.setHours(0,0,0,0);const it=X.items.filter(e=>parse(e.date)>=t0);if(!it.length)return"";
+  return `<section class="sec xm-sec" id="christmas"><div class="wrap"><div class="xm-grid">
+  <div>${c.photos.christmas?`<img class="xm-ph" src="${esc(c.photos.christmas)}" alt="${esc(c.photos.christmasAlt||"")}" loading="lazy">`:""}</div>
+  <div><div class="band"></div><h2>${esc(X.title||"Christmas")}</h2><p class="lead">${esc(X.lead||"")}</p>
+  ${it.map(e=>{const d=parse(e.date);return `<div class="ev" style="--c:${esc((C.calendars.christmas||{}).color||"#c4532f")}"><div class="d"><small>${DAYS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3)}</small></div><div><div class="t">${esc(e.title)}</div><div class="m"><b class="xm-time">${t12(e.start)}</b> · ${esc(e.where||"In the church")}${e.note?" · "+esc(e.note):""}</div></div><a href="${gcal({...e,end:e.end||plus1(e.start)})}">Add to calendar</a></div>`}).join("")}
+  </div></div></div></section>`},
+ groups:c=>`<section class="sec soft" id="groups"><div class="wrap">
+  <div class="band"></div><h2>What's on each week</h2><p class="lead">${esc(c.groupsLead||"Something for every age, all week, at the church and community centre on Clive Road.")}</p>
+  <div class="grid${c.groups.length===4?" g4":""}">${c.groups.map(g=>`<article class="card gcard" style="--c:${esc(g.color||"#7d1d4a")}"><div class="ghead"><h3>${esc(g.name)}</h3><p>${esc(g.when)}</p></div><div class="meta"><span class="pill">${esc(g.who)}</span><span class="pill">${esc(g.price)}</span></div><p>${esc(g.d)}</p></article>`).join("")}</div>
+ </div></section>`,
+ calendar:c=>`<section class="sec" id="calendar"><div class="wrap">
+  <div class="band"></div><h2>Calendar</h2><p class="lead">Services and groups for the next four weeks. Add anything to your own calendar in one tap. Hall bookings are private and shown under Hire.</p>
+  <div class="cal-top"><div class="seg" id="chips" role="group" aria-label="Filter calendar"></div>
+   <label class="sw"><input type="checkbox" id="memberSw" role="switch"> Preview what signed-in members see</label></div>
+  <p style="margin:0;color:var(--mut);font-size:14px">${esc(c.calendarNote)}</p>
+  <div id="cal"></div>
+ </div></section>`,
+ hire:c=>`<section class="sec hire-sec" id="hire"><div class="wrap">
+  <div class="band"></div><h2>${esc(c.hire.title||"Hire our hall")}</h2><p class="lead">${esc(c.hire.intro)}</p>
+  <div class="hire">
+   ${c.hire.spaces.length>1||c.hire.slots?hireList(c):""}${c.hire.spaces.length>1||c.hire.slots?"":c.hire.spaces.map(s=>`<div class="glass">${c.photos.centre?`<img class="ph top" src="${esc(c.photos.centre)}" alt="${esc(s.name)}" loading="lazy">`:""}<h3>${esc(s.name)}</h3><p style="margin-bottom:16px">${esc(s.d)}</p><dl><dt>Capacity</dt><dd>${s.capacity?esc(s.capacity):todo("capacity")}</dd><dt>Rates</dt><dd>${s.rate?esc(s.rate):todo("hourly rates")}</dd></dl></div>`).join("")}
+   <div class="glass" id="avail"><div class="av-head"><h3 id="avMonth">Availability</h3><div style="display:flex;gap:8px"><button type="button" id="avPrev" aria-label="Previous month">‹</button><button type="button" id="avNext" aria-label="Next month">›</button></div></div>
+    <div class="av-grid" id="avGrid"></div>
+    <div class="av-key"><span><i style="background:#3ddc84"></i>Available</span><span><i style="background:#d4a24c"></i>Part booked</span><span><i style="background:#8f7f88"></i>Booked</span></div>
+    <p class="av-note">Tap a date to start an enquiry. ${esc(c.hire.contactName)} confirms by email. ${c.hire.availability&&c.hire.availability.note?`<span class="tag" style="margin-left:0">Sample</span>`:""}</p></div>
+  </div>
+  <form class="card wide" id="hireForm" novalidate>
+   <div class="fhead"><h3>Booking enquiry</h3><p>Pick a date on the calendar above or type one in.</p></div>
+   <div class="fgrid">
+   <label class="f">Your name<input id="hName" autocomplete="name" required></label>
+   <label class="f">Email<input id="hEmail" type="email" autocomplete="email" required></label>
+   <label class="f">Date<input id="hDate" type="date" required></label>
+   <label class="f">Space<select id="hSpace">${c.hire.spaces.map(s=>`<option>${esc(s.name)}</option>`).join("")}</select></label>
+   <label class="f">From<input id="hFrom" type="time" value="14:00"></label><label class="f">Until<input id="hTo" type="time" value="17:00"></label>
+   <label class="f span2">What's it for?<input id="hWhat" placeholder="Birthday party, class, meeting…"></label>
+   </div>
+   <div id="hMsg" role="status"></div>
+   <button class="btn gold" style="justify-self:start" type="submit">Send enquiry</button>
+  </form>
+ </div></section>`,
+ about:c=>`<section class="about-sec" id="about">${c.photos.aboutBg?`<img class="abg" src="${esc(c.photos.aboutBg)}" alt="" loading="lazy">`:""}<div class="ashade"></div><div class="wrap">
+  <div class="asplit"><div><div class="band"></div><h2>Who we are</h2><p class="lead">${esc(c.about.lead)}</p>
+   <div class="pgrid">${c.about.pillars.map((p,i)=>`<article class="glass pil2" style="--c:${esc(p.color||["#e0457b","#f0b44c","#3fc1b0"][i%3])}"><span class="pn" aria-hidden="true">${ICONS[(i+1)%ICONS.length]}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></article>`).join("")}</div></div>
+   ${(c.photos.people||[]).length?`<figure class="show" aria-label="Photos of the ${esc(c.church.name)} church family">${c.photos.people.map((p,i)=>`<img src="${esc(p.src)}" alt="${esc(p.alt||"")}" class="${i===0?"on":""}" loading="lazy">`).join("")}<figcaption${c.photos.peopleCaption===""?' class="nocap"':""}>${esc(c.photos.peopleCaption??"Our church family")}<span class="dots">${c.photos.people.map((p,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</span></figcaption></figure>`:""}
+  </div>
+ </div></section>`,
+ give:c=>`<section class="sec soft" id="give"><div class="wrap"><div class="grid">
+  <article class="card"><h3 style="margin-bottom:8px">Give</h3><p style="margin-bottom:18px">${esc(c.give.text||"Your giving keeps the church open and the Food Hub, Youth Club and Stay & Play running for our neighbours.")}</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:0">${c.give.link?`<a class="btn dark" href="${esc(c.give.link)}">${esc(c.give.linkText||"Give online")}</a>`:todo("giving link")}${(c.give.links||[]).map(l=>`<a class="btn ghost-d" href="${esc(l.href)}">${esc(l.t)}</a>`).join("")}</p></article>
+  <article class="card"><h3 style="margin-bottom:8px">Safeguarding</h3><p style="margin-bottom:18px">${esc(c.safeguarding.text||"Everyone should be safe at Emmanuel. If you have a concern about a child or adult, please speak to our safeguarding officer.")}</p>${c.safeguarding.officer?`<p>${esc(c.safeguarding.officer)}</p>`:todo("safeguarding officer's name and contact")}${(c.safeguarding.links||[]).length?`<p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">${c.safeguarding.links.map((l,i)=>`<a class="btn ${i?"ghost-d":"dark"}" href="${esc(l.href)}">${esc(l.t)}</a>`).join("")}</p>`:""}</article>
+ </div></div></section>`,
+ contact:c=>`<section class="sec" id="contact"><div class="wrap">
+  <div class="band"></div><h2>Come and see</h2><p class="lead">We'd love to meet you. Drop in on a Sunday, or get in touch any time.</p>
+  <div class="find"><article class="card"><p class="big">${esc(c.church.address)}</p><p style="margin-top:20px"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.church.mapQuery)}">Open in maps</a></p></article>
+  <article class="card"><p class="big">${esc(c.church.phone)}</p><p style="margin-top:10px"><a href="mailto:${esc(c.church.email)}" style="color:var(--berry)">${esc(c.church.email)}</a></p></article></div>
+  ${(c.travel||[]).length?`<div class="travel">${c.travel.map((t,i)=>`<article class="card sc" style="--c:${((c.theme&&c.theme.cards)||["#8c1d4f","#0e7c74","#a86a10"])[i%3]}"><h3>${esc(t.t)}</h3>${t.d?`<p style="margin-bottom:10px">${esc(t.d)}</p>`:""}${t.check?todo(t.check):""}</article>`).join("")}</div>
+  <p style="margin-top:20px"><a class="btn gold" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(c.church.mapQuery)}">Plan your journey by public transport</a></p>`:""}
+ </div></section>`
+};
+
+function hireList(c){const h=c.hire;return `<div class="glass">${c.photos.centre?`<img class="ph top" src="${esc(c.photos.centre)}" alt="${esc(c.photos.centreAlt||"")}" loading="lazy">`:""}<h3>${esc(h.venue||"Our rooms")}</h3>
+ <ul class="rooms">${(h.slots||h.spaces).map(s=>`<li><div><b>${esc(s.name)}</b><span>${esc(s.d)}</span></div><em>${esc(s.price||s.capacity||"")}</em></li>`).join("")}</ul>
+ ${(h.extras||[]).length?`<div class="rx">${h.extras.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+ <dl style="margin-top:16px">${h.slots?"":`<dt>Rates</dt><dd>${h.rates?esc(h.rates):todo("hourly rates")}</dd>`}${"capacity" in h?`<dt>Capacity</dt><dd>${h.capacity?esc(h.capacity):todo("capacity")}</dd>`:""}${h.phone?`<dt>Call</dt><dd>${esc(h.phone)}</dd>`:""}<dt>Email</dt><dd><a class="hmail" href="mailto:${esc(h.email)}" style="color:#fff">${esc(h.email)}</a></dd></dl>
+ ${(h.links||[]).length?`<p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">${h.links.map(l=>`<a class="btn ghost" href="${esc(l.href)}">${esc(l.t)}</a>`).join("")}</p>`:""}</div>`}
+function items(){
+ const out=[],start=new Date();start.setHours(0,0,0,0);
+ for(let i=0;i<28;i++){const d=new Date(start);d.setDate(start.getDate()+i);
+  C.recurring.forEach(r=>{if(r.day===d.getDay()&&!(r.except||[]).includes(ymd(d)))out.push({...r,date:ymd(d)})});}
+ const end=new Date(start);end.setDate(start.getDate()+28);
+ C.oneoff.forEach(o=>{const d=parse(o.date);if(d>=start&&d<end)out.push(o)});
+ return out.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+}
+function gcal(e){
+ const f=(d,t)=>d.replace(/-/g,"")+"T"+t.replace(":","")+"00";
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title+" at "+(C.church.short||"Emmanuel"))+"&dates="+f(e.date,e.start)+"/"+f(e.date,endOf(e))+"&ctz=Europe/London&location="+encodeURIComponent(C.church.address);
+}
+function renderCal(){
+ const cats=[["all",{label:"Everything"}],...Object.entries(C.calendars).filter(([k,v])=>!v.private)];
+ $("#chips").innerHTML=cats.map(([k,v])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${filter===k}">${v.color?`<i style="background:${esc(v.color)}"></i>`:""}${esc(v.label)}</button>`).join("");
+ let list=items().filter(e=>e.vis==="public"||member);
+ if(filter!=="all")list=list.filter(e=>e.cal===filter);
+ if(!list.length){$("#cal").innerHTML=`<p class="ok" style="margin-top:20px">Nothing in this calendar for the next four weeks.</p>`;return}
+ const weeks={};list.forEach(e=>{const d=parse(e.date);const m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));const k=ymd(m);(weeks[k]=weeks[k]||[]).push(e)});
+ $("#cal").innerHTML=Object.entries(weeks).map(([k,es])=>{const m=parse(k);return `<div class="wk"><h3>Week of ${ord(m.getDate())} ${MON[m.getMonth()]}</h3>${es.map(e=>{const d=parse(e.date);const busy=e.vis==="busy";const title=busy?"Hall booked":e.title;
+  const col=(C.calendars[e.cal]||{}).color||"#7d1d4a";return `<div class="ev ${busy?"busy":""}" style="--c:${esc(col)}"><div class="d"><small>${DAYS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3)}</small></div>
+  <div><div class="t">${esc(title)}${e.vis==="members"?'<span class="tag">Members</span>':""}${e.sample?'<span class="tag">Sample</span>':""}</div><div class="m">${span(e)} · ${esc(C.rooms[e.room]||"")}${e.note?" · "+esc(e.note):""}${busy?" · details private":""}</div></div>
+  ${busy||e.vis!=="public"?"":`<a href="${gcal(e)}">Add to calendar</a>`}</div>`}).join("")}</div>`}).join("");
+}
+function clash(date,from,to){
+ return items().find(e=>e.date===date&&e.room==="hall"&&from<endOf(e)&&to>e.start);
+}
+let avM=null,selD="";
+function avStatus(s,d){
+ const t=new Date();t.setHours(0,0,0,0);if(d<t)return"x";
+ const A=C.hire.availability||{};if((A.booked||[]).includes(s))return"b";
+ if(C.oneoff.some(o=>o.date===s&&o.room==="hall"&&o.vis==="busy"))return"b";
+ const wd=d.getDay();if(A.days){if(!A.days.includes(wd))return"n";return wd===0?"p":"a"}if(wd===6)return (A.openSaturdays||[]).includes(s)?"a":"b";
+ if(wd===0||C.recurring.some(r=>r.room==="hall"&&r.day===wd))return"p";
+ return"a";
+}
+function renderAv(){
+ const g=$("#avGrid");if(!g)return;
+ const now=new Date();if(!avM)avM=new Date(now.getFullYear(),now.getMonth(),1);
+ $("#avMonth").textContent=MON[avM.getMonth()]+" "+avM.getFullYear();
+ $("#avPrev").disabled=avM<=new Date(now.getFullYear(),now.getMonth(),1);
+ const first=(avM.getDay()+6)%7,days=new Date(avM.getFullYear(),avM.getMonth()+1,0).getDate();
+ let html=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="dn">${x}</div>`).join("")+"<div></div>".repeat(first);
+ const lab={a:"available",p:"part booked",b:"booked",x:"past",n:"not available for hire"},col={a:"#3ddc84",p:"#d4a24c",b:"#8f7f88"};
+ for(let i=1;i<=days;i++){const d=new Date(avM.getFullYear(),avM.getMonth(),i),s=ymd(d),st=avStatus(s,d);
+  html+=`<button type="button" class="${st}${s===selD?" sel":""}" data-d="${s}" ${st==="b"||st==="x"||st==="n"?"disabled":""} aria-label="${DAYS[d.getDay()]} ${ord(i)} ${MON[d.getMonth()]}, ${lab[st]}">${i}${col[st]?`<i style="background:${col[st]}"></i>`:""}</button>`}
+ g.innerHTML=html;
+}
+function startShow(){const s=$(".show");if(!s)return;const im=[...s.querySelectorAll("img")],dt=[...s.querySelectorAll(".dots i")];if(im.length<2||matchMedia("(prefers-reduced-motion:reduce)").matches)return;let i=0;setInterval(()=>{im[i].classList.remove("on");dt[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on");dt[i].classList.add("on")},4500)}
+function render(c){
+ C=c;
+ $("#lgName").textContent=c.church.name.replace(/ Church$/,"");$("#lgArea").textContent=c.church.area;
+ $("#heroDen").textContent=c.church.denomination.split(" · ")[0]+" · "+c.church.area;
+ $("#heroIntro").textContent=c.church.intro;
+ const hl=c.church.highlight||"";$("#heroTitle").innerHTML=hl?esc(c.church.tagline).replace(esc(hl),`<em>${esc(hl)}</em>`):esc(c.church.tagline);
+ $("#gTime").textContent=c.sunday.start||"10am";$("#gEnd").textContent=c.sunday.ends?"until "+c.sunday.ends:"";
+ $("#gWhere").textContent=c.church.where||c.church.address.replace(/, London/,"").replace(/^Clive Road, West Dulwich/,"Clive Road");
+ if(c.special){const x=c.special,el=document.createElement("div");el.className="xmas";const lb=x.highlight?esc(x.label).replace(esc(x.highlight),`<strong>${esc(x.highlight)}</strong>`):esc(x.label);el.innerHTML=`<div><b>${lb}</b><span>${esc(x.date)}</span></div><div class="xt">${x.time?esc(x.time):todo(x.todo||"service times")}</div>`;const hg=document.querySelector(".hglass");hg.insertBefore(el,hg.firstChild);hg.classList.add("has-x")}
+ if(c.sunday.facts)$("#gFacts").innerHTML=c.sunday.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("");
+ document.querySelector(".logo").setAttribute("aria-label",c.church.name+" home");
+ document.querySelector(".logo img").src=c.photos.logo||"images/logo.jpg";
+ if(c.photos.logo){const L=document.querySelector(".logo img");L.src=c.photos.logo;if(c.photos.logoWide){L.width=96;L.height=Math.round(96/c.photos.logoWide);L.style.borderRadius="0"}if(/\.png$/i.test(c.photos.logo)){L.style.background="transparent";L.style.mixBlendMode="normal";L.style.borderRadius="0";L.style.objectFit="contain";if(!c.photos.logoWide){L.width=54;L.height=54}}}
+ if(c.theme){const t=c.theme,r=document.documentElement.style;t.deep&&r.setProperty("--deep",t.deep);t.main&&r.setProperty("--berry",t.main);const st=document.createElement("style");st.textContent=`.hero{background:${t.deep}}.hero .shade{background:linear-gradient(180deg,${t.shade||"rgba(5,10,25"},.2) 0%,${t.shade||"rgba(5,10,25"},.4) 45%,${t.shade||"rgba(5,10,25"},.88) 100%)}.foot{background:${t.foot||t.deep}}.f input:focus,.f select:focus,.f textarea:focus{box-shadow:0 0 0 4px ${t.ring||"rgba(0,0,0,.12)"}}.eyebrow,.hero p,.glass small{color:${t.soft||"#e4e9f5"}}.glass dt{color:${t.dt||"#b9c4dd"}}.about-sec{background:${t.deep}}.ashade{background:linear-gradient(100deg,${t.shade},.94) 0%,${t.shade},.84) 50%,${t.shade},.6) 100%)}.hire-sec{background:radial-gradient(60% 80% at 85% 0%,rgba(212,162,76,.18),transparent 60%),linear-gradient(170deg,${t.deep},${t.foot||t.deep})}.hire-sec .lead{color:${t.soft}}`;document.body.appendChild(st)}
+ if(c.theme&&c.theme.mode==="light"){document.body.classList.add("lt");document.documentElement.dataset.theme="light";const n=document.querySelector('.nav a[href="#hire"]');if(c.christmas&&n)n.insertAdjacentHTML("beforebegin",'<a href="#christmas">Christmas</a>')}
+ if(c.photos.hero){$("#heroBg").innerHTML=`<img src="${esc(c.photos.hero)}" alt="${esc(c.photos.heroAlt||"")}"${c.photos.heroPos?` style="object-position:${esc(c.photos.heroPos)}"`:""}>`;document.querySelector(".hero .arch").style.display="none"}
+ $("#ftName").textContent=c.church.full;$("#ftAddr").textContent=c.church.address+" · "+c.church.phone;$("#ftDen").textContent=c.church.denomination;
+ $("#modules").innerHTML=c.modules.filter(m=>M[m]).map(m=>M[m](c)).join("");
+ if($("#cal")){renderCal();
+  $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;renderCal()});
+  $("#memberSw").addEventListener("change",e=>{member=e.target.checked;renderCal()});}
+ renderAv();startShow();
+ if($("#avGrid")){
+  $("#avPrev").addEventListener("click",()=>{avM=new Date(avM.getFullYear(),avM.getMonth()-1,1);renderAv()});
+  $("#avNext").addEventListener("click",()=>{avM=new Date(avM.getFullYear(),avM.getMonth()+1,1);renderAv()});
+  $("#avGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b||b.disabled)return;selD=b.dataset.d;renderAv();
+   $("#hDate").value=selD;const f=$("#hireForm");f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});f.classList.remove("flash");void f.offsetWidth;f.classList.add("flash");setTimeout(()=>$("#hName").focus({preventScroll:true}),400);
+   $("#hMsg").innerHTML=b.classList.contains("p")?`<p class="ok">The hall is used for a regular group for part of this day. Tell us your times and we'll check.</p>`:""});
+ }
+ const f=$("#hireForm");
+ if(f)f.addEventListener("submit",e=>{e.preventDefault();const msg=$("#hMsg");
+  const name=$("#hName").value.trim(),em=$("#hEmail").value.trim(),date=$("#hDate").value,fr=$("#hFrom").value,to=$("#hTo").value;
+  if(!name||!/.+@.+\..+/.test(em)||!date){msg.innerHTML=`<p class="ok err">Please add your name, a valid email and a date.</p>`;return}
+  if(to<=fr){msg.innerHTML=`<p class="ok err">Please choose an end time after the start time.</p>`;return}
+  const hit=clash(date,fr,to);const d=parse(date);const when=DAYS[d.getDay()]+" "+ord(d.getDate())+" "+MON[d.getMonth()];
+  msg.innerHTML=hit?`<p class="ok err">The hall is already in use on ${esc(when)} from ${t12(hit.start)} to ${t12(endOf(hit))}. Try another time, or send it anyway and we'll suggest options.<br><small>Demo: nothing has been sent.</small></p>`
+   :`<p class="ok">Thanks, ${esc(name)}. The hall looks free on ${esc(when)}, ${t12(fr)}–${t12(to)}. We'll confirm by email.<br><small>Demo: nothing has been sent.</small></p>`;
+ });
+}
+fetch("content.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{$("#modules").innerHTML='<section class="sec"><div class="wrap"><p class="lead">The page content could not be loaded. Please refresh.</p></div></section>'});
+}
+</script>
+</body>
+</html>
